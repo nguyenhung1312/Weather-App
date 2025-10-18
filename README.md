@@ -1,70 +1,102 @@
-# Getting Started with Create React App
+# 🌦 Weather App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+**Weather App** là ứng dụng web React hiển thị **thời tiết hiện tại** cho các thành phố Việt Nam.  
+Ứng dụng hỗ trợ nhập **tên thành phố bằng tiếng Việt**, tự động map sang tiếng Anh để gọi API.
 
-## Available Scripts
+---
 
-In the project directory, you can run:
+## ⚡ Tính năng chính
 
-### `npm start`
+- Nhập tên thành phố bằng tiếng Việt (Ví dụ: "Hà Nội", "Hồ Chí Minh") → tự động map sang tiếng Anh.  
+- Hiển thị **thời tiết hiện tại** với:
+  - Nhiệt độ hiện tại (làm điểm nhấn lớn trên UI)  
+  - Cảm giác như (feels like), mô tả thời tiết  
+  - Gió (tốc độ + hướng), áp suất, độ ẩm, điểm sương, tầm nhìn, UV  
+- Hiển thị **icon thời tiết** đẹp mắt, trực quan.  
+- Hiển thị **ngày + giờ hiện tại**.  
+- Giao diện responsive, dễ nhìn và thân thiện với người dùng.
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+---
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## 🛠 Công nghệ sử dụng
 
-### `npm test`
+- **React** (function component + hooks)  
+- **JavaScript (ES6)**  
+- **OpenWeatherMap API**  
+- **dayjs**: xử lý ngày giờ, locale Việt  
+- **remove-accents**: loại bỏ dấu tiếng Việt để map tên thành phố  
+- **CSS**: layout trái/phải, card thời tiết đẹp, highlight nhiệt độ  
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+---
 
-### `npm run build`
+## 🔧 Hướng dẫn cài đặt & chạy
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+1. Clone project:
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+```bash
+git clone https://github.com/<username>/weather-app.git
+cd weather-app 
+```
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+2. Cài đặt dependencies:
+```bash
+npm install
+```
 
-### `npm run eject`
+3. Cấu hình API key:
+Tạo file src/config.js với nội dung:
+```bash
+export const API_KEY = "YOUR_OPENWEATHERMAP_API_KEY";
+export const BASE_URL = "https://api.openweathermap.org/data/2.5/weather";
+```
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+4. Chạy project:
+```bash
+npm start
+```
+Mở trình duyệt tại http://localhost:3000.
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+---
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+📸 Giao diện demo
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+WeatherCard (Thời tiết hiện tại)
+```bash
+Hà Nội
+Wed, 18/10/2025 - 14:35
+[icon thời tiết]
+25°C
+Cảm giác như 24°C. Trời có mây.
+Gió: 4.1 m/s SE
+Áp suất: 1020 hPa
+Độ ẩm: 62%
+Điểm sương: 19°C
+Tầm nhìn: 10.0 km
+```
 
-## Learn More
+---
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+💻 Cấu trúc project
+```bash
+weather-app/
+├─ src/
+│  ├─ api/
+│  │  └─ weatherApi.js       # logic gọi OpenWeatherMap API
+│  ├─ components/
+│  │  ├─ SearchBox.jsx       # ô nhập tên thành phố
+│  │  ├─ WeatherCard.jsx     # hiển thị weather hiện tại
+│  ├─ styles/
+│  │  └─ App.css             # CSS layout + style
+│  ├─ App.jsx                 # component chính
+│  └─ config.js               # chứa API_KEY + BASE_URL
+├─ package.json
+└─ README.md
+```
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+---
 
-### Code Splitting
+📝 Ghi chú
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+Đây là project demo React app, dùng để portfolio / CV.
 
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Có thể mở rộng: hiển thị forecast nhiều ngày, background thay đổi theo thời tiết, theme sáng/tối, v.v.

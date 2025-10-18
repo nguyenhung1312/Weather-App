@@ -1,0 +1,91 @@
+/* Container chính của App */
+.app-container {
+  font-family: Arial, sans-serif;  /* font dễ đọc */
+  max-width: 450px;                /* giới hạn chiều ngang */
+  margin: 0 auto;                  /* căn giữa trang */
+  padding: 20px;
+  text-align: center;
+}
+
+/* Card hiển thị thời tiết */
+.weather-card {
+  background: #f0f4f8;             /* nền nhẹ */
+  padding: 20px;
+  border-radius: 12px;             /* bo góc tròn */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.1); /* đổ bóng nhẹ */
+  margin-top: 20px;
+}
+
+/* Tên thành phố + ngày */
+.city-header h2 {
+  font-size: 24px;                 /* tên thành phố lớn */
+  margin: 0;
+}
+
+.city-header p {
+  font-size: 14px;                 /* ngày nhỏ hơn */
+  color: #555;
+  margin: 4px 0 10px 0;
+}
+
+/* Section chứa icon + nhiệt độ */
+.temp-section {
+  display: flex;
+  justify-content: center;         /* căn giữa theo ngang */
+  align-items: center;             /* căn giữa theo dọc */
+  gap: 20px;                       /* khoảng cách giữa icon và nhiệt độ */
+  margin-bottom: 10px;
+}
+
+.temp-section img {
+  width: 80px;
+  height: 80px;
+}
+
+.temperature {
+  font-size: 48px;                 /* nhiệt độ lớn, điểm nhấn */
+  font-weight: bold;
+}
+
+/* Thông tin chi tiết bên dưới */
+.details {
+  font-size: 14px;
+  color: #333;
+  line-height: 1.6;
+  text-align: left;
+  margin-top: 10px;
+}
+
+/* Ô tìm kiếm */
+.search-box {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 20px;
+}
+
+.search-box input {
+  padding: 8px;
+  width: 200px;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+.search-box button {
+  padding: 8px 12px;
+  margin-left: 8px;
+  border-radius: 4px;
+  border: none;
+  background-color: #007bff;
+  color: white;
+  cursor: pointer;
+}
+
+.search-box button:hover {
+  background-color: #0056b3;
+}
+
+/* Thông báo lỗi */
+.error {
+  color: red;
+  margin-top: 10px;
+}
